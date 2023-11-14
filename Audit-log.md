@@ -18,7 +18,7 @@ Library does not include any transitive dependencies, thus in order to use this 
     implementation 'org.springframework.boot:spring-boot-starter-web'
 ```
  
-
+## Available configuration properties
 
 Property | Default value | Description
 -- | -- | --
@@ -32,4 +32,102 @@ ee.bitweb.core.audit.mappers | forwarded, request_headers, method, url, request_
 ee.bitweb.core.audit.blacklist | /actuator/ | List of paths to not generate audit log for. This is useful to exclude some requests to reduce noise.
 ee.bitweb.core.audit.includeDuration | true | Include duration of the request in the log entry
 
+## Mappers
+
+Audit log logs specific pieces of information. These are implemented with implementations of `ee.bitweb.core.audit.mappers.AuditLogDataMapper` interface. There is a list of default mappers available and in use. 
+
+
+Name | Description | Level
+-- | -- | --
+ee.bitweb.core.audit.mappers.RequestBodyMapper | Logs request body | DEBUG
+ee.bitweb.core.audit.mappers.RequestForwardingDataMapper | Logs request forwarding headers | INFO
+ee.bitweb.core.audit.mappers.RequestHeadersMapper | Logs headers. Can control with properties: ee.bitweb.core.audit.requestHeaders, ee.bitweb.core.audit.responseHeaders, ee.bitweb.core.audit.sensitiveHeaders | INFO
+ee.bitweb.core.audit.mappers.RequestMethodMapper | Logs request method | INFO
+ee.bitweb.core.audit.mappers.RequestUrlDataMapper | Logs request URL with query parameters | INFO
+ee.bitweb.core.audit.mappers.ResponseBodyMapper | Logs response body up to ee.bitweb.core.audit.maxLoggableRequestSize KB | DEBUG
+ee.bitweb.core.audit.mappers.ResponseStatusMapper | Logs response status code | INFO
+ee.bitweb.core.audit.mappers.TraceIdMapper | Logs the requests Trace ID | INFO, DEBUG
+
+## Adding custom fields
+
+If you want to add a custom field to the audit log, you can do so by defining own bean which implements interface `ee.bitweb.core.audit.mappers.AuditLogDataMapper`.
+When doing so, be considerate of the placement of audit log filter in filterchain. Other filter’s might affect the access to data. 
+
+Here is an example that will extract user’s person code from jwt in the request header and add person code to audit log entry, allowing to map out who is making a request.
+
+```java
+@Component
+@RequiredArgsConstructor
+public class PersonCodeDataMapper implements AuditLogDataMapper {
+
+    public static final String KEY = "person_code";
+
+    private final JwtProcessor processor;
+    private final AuthenticationProperties properties;
+    private final ValidateTokenFeature validateTokenFeature;
+
+    @Override
+    public String getValue(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) {
+        String token = httpServletRequest.getHeader(properties.getAccessTokenHeaderName());
+
+        if (token != null && validateTokenFeature.isValid(token)) {
+            return processor.getSubject(token);
+        }
+
+        return null;
+    }
+
+    @Override
+    public String getKey() {
+        return KEY;
+    }
+}
+```
+
+## Using custom writer adapter
+
+By default audit log entries are sent to logger, which will consolidate them with other logs. If you wish to implement your own writer to send these logs to database or MQ or some other solution, you can do so by defining a bean of type `ee.bitweb.core.audit.writers.AuditLogWriteAdapter`.  It will override the default solution. 
+
+As an example, you can observe the default writer:
+
+```java
+public class AuditLogLoggerWriterAdapter implements AuditLogWriteAdapter {
+
+    public static final String AUDIT = "audit";
+
+    @Override
+    public void write(Map<String, String> container) {
+        Map<String, String> currentContext = MDC.getCopyOfContextMap();
+        container.put(AUDIT, "1");
+        MDC.setContextMap(container);
+        log.info(
+                "{} {} {} {} ms",
+                get(container, RequestMethodMapper.KEY),
+                get(container, RequestUrlDataMapper.KEY),
+                get(container, ResponseStatusMapper.KEY),
+                get(container, AuditLogFilter.DURATION_KEY));
+        if (currentContext != null) {
+            MDC.setContextMap(currentContext);
+        }
+    }
+
+    private String get(Map<String, String> container, String key) {
+        if (container.containsKey(key)) {
+            return container.get(key);
+        }
+
+        return "UNKNOWN";
+    }
+}
+```
+
+## Migration from 2.* to 3.*
+
+By default request and response bodies will not be included in log entry. In order to add these as a separate log entry, add following property to configuration: 
+
+```text
+logging.level.AuditLogger=DEBUG
+```
+
+If previously response body content size exceeded limit, it would not log the content, rather only metadata. Now content will be logged up to the threshold along with metadata.
 
