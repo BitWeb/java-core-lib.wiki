@@ -15,6 +15,17 @@ implementation group: 'ee.bitweb', name: 'spring-core', version: '3.0.0'
 ``` 
 
 ## Features 
+
+* [Actuator security](https://github.com/BitWeb/java-core-lib/wiki/Actuator-security)
+* [Amqp support](https://github.com/BitWeb/java-core-lib/wiki/AMQP-Support)
+* [Audit log](https://github.com/BitWeb/java-core-lib/wiki/Audit-log)
+* [Controller Advisor](https://github.com/BitWeb/java-core-lib/wiki/Controller-advisor)
+* [CORS autoconfiguration](https://github.com/BitWeb/java-core-lib/wiki/CORS-autoconfiguration)
+* [ObjectMapper autoconfiguration](https://github.com/BitWeb/java-core-lib/wiki/Object-mapper-autoconfiguration)
+* [Retrofit autoconfiguration](https://github.com/BitWeb/java-core-lib/wiki/Retrofit)
+* [Scheduled job](https://github.com/BitWeb/java-core-lib/wiki/Scheduled-job)
+* [Trace Id](https://github.com/BitWeb/java-core-lib/wiki/Trace-Id)
+
 ## Development
 
 ```
