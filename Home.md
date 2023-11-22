@@ -28,3 +28,15 @@ After this is done, you'll need to run gradle publishToMavenLocal in this projec
 
 
 > All changes made to the public API or behaviour of methods, must be documented to the corresponding version paragraph in release notes section of this document. Documentation must be done before making a pull request.
+
+## Versioning 
+
+[Semver](https://semver.org/) standard is used for versioning.
+
+major.minor.patch
+
+* Major - Backwards incompatible public API change
+* Minor - New features added to public API, all changes are backwards compatible within current Major version
+* Patch - Bug fixes. No features added to public API
+
+**SNAPSHOT - Indicates version in progress. DO NOT use snapshot versions for production or staging**
