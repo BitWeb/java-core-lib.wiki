@@ -11,8 +11,12 @@ Given library provides basic functionality that is required by any HTTP web serv
 Usage
 
 ```text
+// https://mvnrepository.com/artifact/ee.bitweb/spring-core
 implementation group: 'ee.bitweb', name: 'spring-core', version: '3.0.0'
+
 ``` 
+
+**Review available versions in [Maven Central](https://mvnrepository.com/artifact/ee.bitweb/spring-core).**
 
 ## Features 
 
