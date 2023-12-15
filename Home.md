@@ -7,6 +7,7 @@ Given library provides basic functionality that is required by any HTTP web serv
 * Merit Laidroo
 * Taavi Sikk
 * Enno Eller
+* Priit Pärkson
 
 ## Compatibility
 
