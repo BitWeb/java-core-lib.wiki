@@ -39,12 +39,12 @@ Audit log logs specific pieces of information. These are implemented with implem
 
 Name | Description | Level
 -- | -- | --
-ee.bitweb.core.audit.mappers.RequestBodyMapper | Logs request body | DEBUG
+ee.bitweb.core.audit.mappers.RequestBodyMapper | Logs request body up to ee.bitweb.core.audit.maxLoggableRequestSize | DEBUG
 ee.bitweb.core.audit.mappers.RequestForwardingDataMapper | Logs request forwarding headers | INFO
 ee.bitweb.core.audit.mappers.RequestHeadersMapper | Logs headers. Can control with properties: ee.bitweb.core.audit.requestHeaders, ee.bitweb.core.audit.responseHeaders, ee.bitweb.core.audit.sensitiveHeaders | INFO
 ee.bitweb.core.audit.mappers.RequestMethodMapper | Logs request method | INFO
 ee.bitweb.core.audit.mappers.RequestUrlDataMapper | Logs request URL with query parameters | INFO
-ee.bitweb.core.audit.mappers.ResponseBodyMapper | Logs response body up to ee.bitweb.core.audit.maxLoggableRequestSize KB | DEBUG
+ee.bitweb.core.audit.mappers.ResponseBodyMapper | Logs response body up to ee.bitweb.core.audit.maxLoggableRequestSize | DEBUG
 ee.bitweb.core.audit.mappers.ResponseStatusMapper | Logs response status code | INFO
 ee.bitweb.core.audit.mappers.TraceIdMapper | Logs the requests Trace ID | INFO, DEBUG
 
