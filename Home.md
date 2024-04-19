@@ -11,14 +11,14 @@ Given library provides basic functionality that is required by any HTTP web serv
 
 ## Compatibility
 
-* Library is compatible with Spring Boot 3
-* Library uses Java 17
+* Compatible with Spring Boot 3
+* Java 17
 
 ## Usage
 
 ```text
 // https://mvnrepository.com/artifact/ee.bitweb/spring-core
-implementation group: 'ee.bitweb', name: 'spring-core', version: '3.0.0'
+implementation group: 'ee.bitweb', name: 'spring-core', version: '3.1.0'
 
 ``` 
 
