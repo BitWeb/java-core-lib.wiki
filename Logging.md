@@ -4,6 +4,13 @@
 
 Provides a custom implementation of `de.siegmar.logbackgelf.GelfTcpAppender` that silences all exceptions to allow the application to work regardless if logs can be sent to central server via GELF TCP.
 
+Following dependencies have to be added as library does not provide transitive dependencies:
+
+```
+// https://mvnrepository.com/artifact/de.siegmar/logback-gelf
+implementation group: 'de.siegmar', name: 'logback-gelf', version: '6.0.1'
+```
+
 _**Please not that using this appender means that log messages that cannot be sent to central server will be lost forever!**_
 
 Recommended logback-spring.xml configuration
