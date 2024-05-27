@@ -12,9 +12,39 @@ Following dependencies have to be added as library does not provide transitive d
 implementation 'org.springframework.boot:spring-boot-starter-web'
 ```
 
+### Enabling for @Async
+When using `@Async` to create background jobs, custom `ThreadPool` should be used along with `TaskDecorator`. See example:
+
+```java
+@Slf4j
+@EnableAsync
+@Configuration
+@RequiredArgsConstructor
+public class AsyncConfig implements AsyncConfigurer {
+
+    private static final Integer CORE_POOL_SIZE = 10;
+    private static final Integer MAX_POOL_SIZE = 20;
+    private static final String DEFAULT_PREFIX = "CustomAsync-";
+
+    private final ThreadTraceIdResolver resolver;
+
+    @Override
+    public Executor getAsyncExecutor() {
+        log.info("Creating Async thread pool executor");
+
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setThreadNamePrefix(DEFAULT_PREFIX);
+        executor.setTaskDecorator(new BasicMDCTaskDecorator(resolver));
+        executor.setMaxPoolSize(MAX_POOL_SIZE);
+        executor.setCorePoolSize(CORE_POOL_SIZE);
+        executor.initialize();
+
+        return executor;
+    }
+}
+```
+
 ## Available configuration properties
-
-
 
 Property | Default value | Description
 -- | -- | --
