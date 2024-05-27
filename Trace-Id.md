@@ -13,8 +13,11 @@ implementation 'org.springframework.boot:spring-boot-starter-web'
 ```
 
 ### Enabling for @Async
-When using `@Async` to create background jobs, custom `ThreadPool` should be used along with `TaskDecorator`. See example:
+When using `@Async` to create background jobs, custom `ThreadPool` should be used along with `TaskDecorator`. There are two decorator provided by `spring-core` library: 
+* `BasicMDCTaskDecorator` for when security is not included or required
+* `SecurityAwareMDCTaskDecorator` that copies `SecurityContext` to the task
 
+Sample `AsyncConfiguration`
 ```java
 @Slf4j
 @EnableAsync
