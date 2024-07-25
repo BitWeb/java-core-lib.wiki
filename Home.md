@@ -18,11 +18,17 @@ Given library provides basic functionality that is required by any HTTP web serv
 
 ```text
 // https://mvnrepository.com/artifact/ee.bitweb/spring-core
-implementation group: 'ee.bitweb', name: 'spring-core', version: '3.2.0'
+implementation group: 'ee.bitweb', name: 'spring-core', version: '3.3.0'
 
 ``` 
 
 **Review available versions in [Maven Central](https://mvnrepository.com/artifact/ee.bitweb/spring-core).**
+
+If you want to use auto configured components, make sure to add base package to scan:
+
+```text
+@SpringBootApplication(scanBasePackages = {"ee.bitweb.core.*", "com.example.*"})
+```
 
 ## Features 
 
