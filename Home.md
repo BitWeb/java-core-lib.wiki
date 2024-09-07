@@ -13,7 +13,7 @@ Given library provides basic functionality that is required by any HTTP web serv
 ## Compatibility
 
 * Compatible with Spring Boot 3
-* Java 17
+* Java 17 and Java 21
 
 ## Usage
 
