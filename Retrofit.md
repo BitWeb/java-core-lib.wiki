@@ -119,7 +119,9 @@ If an error does happen during the API call, an `ee.bitweb.core.retrofit.Retrofi
 
 ## Logging
 
-This library offers a solution to replace the default Retrofit logger with a logger that is more configurable and extendable. For example, one can control what data is written to logs by choosing what mappers are used or by writing custom mappers. Logging destination can also be changed by using custom writers. By default log is written to application log with single entry and all data from mappers added to MDC. 
+This library offers a solution to replace the default Retrofit logger with a logger that is more configurable and extendable. For example, one can control what data is written to logs by choosing what mappers are used or by writing custom mappers. Logging destination can also be changed by using custom writers. By default log is written to application log with single entry and all data from mappers added to MDC.
+
+> **PS! Please exclude any URLs from body logging when moving large amount of data in body. For example, file upload and download. The current solution may cause OOM exceptions when handling and logging large bodies.** 
 
 ### Creating a custom mapper
 
@@ -145,6 +147,14 @@ public class ContentTypeRetrofitLoggerMapper implements RetrofitLoggingMapper {
 ### Creating a custom writer
 
 Writers can be used to write logs to a different destination than application logs. 
+
+## Migration from 3.* to 4.*
+
+Breaking changes:
+* Logs are written to a single log entry now. Data from mappers is mostly added to MDC. The new log message looks as follows for every log level: `GET https://localhost:3000/api?data=true&test 404 1024bytes 14ms`
+* `RetrofitApiBuilder.create` added a third argument, `RetrofitLoggingInterceptor` and builder methods `loggingLevel` and `suppressedHeaders` have been removed. 
+
+When using Spring aware Retrofit builder, then all changes have been made for you. And nothing needs to be changed in application code.
 
 ## Migration from 2.* to 3.*
 
