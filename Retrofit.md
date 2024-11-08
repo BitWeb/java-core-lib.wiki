@@ -38,8 +38,12 @@ ee.bitweb.core.retrofit.timeout.call | 0 | Time limit for a complete HTTP call, 
 ee.bitweb.core.retrofit.timeout.connect | 10000 | Time period in which client should establish a connection with a target host.
 ee.bitweb.core.retrofit.timeout.read | 10000 | Maximum time of inactivity between two data packets when waiting for the server's response.
 ee.bitweb.core.retrofit.timeout.write | 10000 | Maximum time of inactivity between two data packets when sending the request to the server.
-ee.bitweb.core.retrofit.logging.level | LoggingLevel.BASIC | Logging detail level.
+ee.bitweb.core.retrofit.logging.level | LoggingLevel.BASIC | Logging detail level.  See `LoggingLevel` enum for included mappers for every level.
+ee.bitweb.core.retrofit.logging.maxLoggableRequestBodySize | 10kB | Maximum size of request body to be logged.
+ee.bitweb.core.retrofit.logging.maxLoggableResponseBodySize | 10kB | Maximum size of response body to be logged.
 ee.bitweb.core.retrofit.logging.suppressedHeaders |   | List of headers to exclude from logged request.
+ee.bitweb.core.retrofit.logging.redactedBodyUrls |   | List of URLs to suppress body logging. Work for both request and response.
+ee.bitweb.core.retrofit.logging.mappers | | List of mappers that are enabled for logger. See `LoggingLevel` enum for possible values.
 ee.bitweb.core.retrofit.authTokenInjector.enabled | false | Should builder add auth token injection interceptor to the api.
 ee.bitweb.core.retrofit.authTokenInjector.headerName | HttpHeaders.AUTHORIZATION | Header to inject the authentication token
 
@@ -112,6 +116,35 @@ If an error does happen during the API call, an `ee.bitweb.core.retrofit.Retrofi
       return RetrofitRequestExecutor.execute(userApi.getByPersonCode(personCode));
   }
 ```
+
+## Logging
+
+This library offers a solution to replace the default Retrofit logger with a logger that is more configurable and extendable. For example, one can control what data is written to logs by choosing what mappers are used or by writing custom mappers. Logging destination can also be changed by using custom writers. By default log is written to application log with single entry and all data from mappers added to MDC. 
+
+### Creating a custom mapper
+
+Custom mappers can be created by implementing the `RetrofitLoggingMapper` class, adding it as a Spring component and changing the configuration to include new mapper:
+
+```java
+@Slf4j
+@Component
+public class ContentTypeRetrofitLoggerMapper implements RetrofitLoggingMapper {
+
+    @Override
+    public String getValue(Request request, Response response) {
+        return request.header("Content-Type");
+    }
+
+    @Override
+    public String getKey() {
+        return "ContentType";
+    }
+}
+```
+
+### Creating a custom writer
+
+Writers can be used to write logs to a different destination than application logs. 
 
 ## Migration from 2.* to 3.*
 
