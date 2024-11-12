@@ -43,7 +43,7 @@ ee.bitweb.core.retrofit.logging.maxLoggableRequestBodySize | 10kB | Maximum size
 ee.bitweb.core.retrofit.logging.maxLoggableResponseBodySize | 10kB | Maximum size of response body to be logged.
 ee.bitweb.core.retrofit.logging.suppressedHeaders |   | List of headers to exclude from logged request.
 ee.bitweb.core.retrofit.logging.redactedBodyUrls |   | List of URLs to suppress body logging. Work for both request and response.
-ee.bitweb.core.retrofit.logging.mappers | | List of mappers that are enabled for logger. See `LoggingLevel` enum for possible values.
+ee.bitweb.core.retrofit.logging.mappers | Mappers defined in `LoggingLevel` enum | List of mappers that are enabled for logger. See `LoggingLevel` enum for possible values.
 ee.bitweb.core.retrofit.authTokenInjector.enabled | false | Should builder add auth token injection interceptor to the api.
 ee.bitweb.core.retrofit.authTokenInjector.headerName | HttpHeaders.AUTHORIZATION | Header to inject the authentication token
 
@@ -122,6 +122,16 @@ If an error does happen during the API call, an `ee.bitweb.core.retrofit.Retrofi
 This library offers a solution to replace the default Retrofit logger with a logger that is more configurable and extendable. For example, one can control what data is written to logs by choosing what mappers are used or by writing custom mappers. Logging destination can also be changed by using custom writers. By default log is written to application log with single entry and all data from mappers added to MDC.
 
 > **PS! Please exclude any URLs from body logging when moving large amount of data in body. For example, file upload and download. The current solution may cause OOM exceptions when handling and logging large bodies.** 
+
+### Mappers
+
+By default, mappers defined in LoggingLevel enum are used. When logging level is set to `CUSTOM` then one must provide a list of mappers, otherwise nothing is logged. Logging levels can be customised by adding specific mappers in config. As long as logging level is not `CUSTOM`, default and provided mappers are merged. For example, when you want basic logging with response body, the configuration will achieve this: 
+
+```
+ee.bitweb.core.retrofit.logging.level=basic
+ee.bitweb.core.retrofit.logging.mappers=response_body
+```
+
 
 ### Creating a custom mapper
 
