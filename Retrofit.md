@@ -43,7 +43,7 @@ ee.bitweb.core.retrofit.logging.maxLoggableRequestBodySize | 10kB | Maximum size
 ee.bitweb.core.retrofit.logging.maxLoggableResponseBodySize | 10kB | Maximum size of response body to be logged.
 ee.bitweb.core.retrofit.logging.suppressedHeaders |   | List of headers to exclude from logged request.
 ee.bitweb.core.retrofit.logging.redactedBodyUrls |   | List of URLs to suppress body logging. Work for both request and response.
-ee.bitweb.core.retrofit.logging.mappers | Mappers defined in `LoggingLevel` enum | List of mappers that are enabled for logger. See `LoggingLevel` enum for possible values.
+ee.bitweb.core.retrofit.logging.mappers | Mappers defined in `LoggingLevel` enum | Read more in [mappers section](#mappers)
 ee.bitweb.core.retrofit.authTokenInjector.enabled | false | Should builder add auth token injection interceptor to the api.
 ee.bitweb.core.retrofit.authTokenInjector.headerName | HttpHeaders.AUTHORIZATION | Header to inject the authentication token
 
