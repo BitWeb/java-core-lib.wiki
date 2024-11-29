@@ -16,9 +16,6 @@ Following dependencies have to be added as library does not provide transitive d
 
     // https://mvnrepository.com/artifact/com.squareup.retrofit2/converter-jackson
     implementation group: 'com.squareup.retrofit2', name: 'converter-jackson', version: "${retrofitVersion}"
-	
-    // https://mvnrepository.com/artifact/com.squareup.okhttp3/logging-interceptor
-    implementation group: 'com.squareup.okhttp3', name: 'logging-interceptor', version: '4.11.0'
 ```
 
 Given feature will require ObjectMapper bean in the context. Given bean is created automatically with autoconfiguration from following dependency
