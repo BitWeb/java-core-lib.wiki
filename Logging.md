@@ -11,7 +11,7 @@ Following dependencies have to be added as library does not provide transitive d
 implementation group: 'de.siegmar', name: 'logback-gelf', version: '6.0.1'
 ```
 
-_**Please not that using this appender means that log messages that cannot be sent to central server will be lost forever!**_
+_**Please note that using this appender means that log messages that cannot be sent to central server will be lost forever!**_
 
 Recommended logback-spring.xml configuration
 ```xml
