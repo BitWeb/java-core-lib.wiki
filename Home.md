@@ -19,7 +19,7 @@ Given library provides basic functionality that is required by any HTTP web serv
 
 ```text
 // https://mvnrepository.com/artifact/ee.bitweb/spring-core
-implementation group: 'ee.bitweb', name: 'spring-core', version: '4.0.0'
+implementation group: 'ee.bitweb', name: 'spring-core', version: '4.0.1'
 
 ``` 
 
