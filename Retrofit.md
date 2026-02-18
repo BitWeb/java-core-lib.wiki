@@ -31,7 +31,7 @@ Given feature will require ObjectMapper bean in the context. Given bean is creat
 Property | Default value | Description
 -- | -- | --
 ee.bitweb.core.retrofit.auto-configuration | false | Enable Retrofit component autoloading to application context
-ee.bitweb.core.retrofit.timeout.call | 0 | Time limit for a complete HTTP call, by defaultm has no limit.
+ee.bitweb.core.retrofit.timeout.call | 0 | Time limit for a complete HTTP call, by default has no limit.
 ee.bitweb.core.retrofit.timeout.connect | 10000 | Time period in which client should establish a connection with a target host.
 ee.bitweb.core.retrofit.timeout.read | 10000 | Maximum time of inactivity between two data packets when waiting for the server's response.
 ee.bitweb.core.retrofit.timeout.write | 10000 | Maximum time of inactivity between two data packets when sending the request to the server.
