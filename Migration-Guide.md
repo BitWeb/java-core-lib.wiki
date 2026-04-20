@@ -2,7 +2,7 @@
 
 ## Overview
 
-Version 5.0.0 is a **major release** that upgrades the library to **Spring Boot 4.0.0**, **Spring Framework 7.0.0**, and **Jackson 3.0.x**. This release contains multiple breaking changes and requires careful migration of consuming applications.
+Version 5.0.0 is a **major release** that upgrades the library to **Spring Boot 4**, **Spring Framework 7**, and **Jackson 3**. This release contains multiple breaking changes and requires careful migration of consuming applications.
 
 ---
 
@@ -10,15 +10,12 @@ Version 5.0.0 is a **major release** that upgrades the library to **Spring Boot 
 
 | Dependency                | v4.x                             | v5.0.0                               |
 |---------------------------|----------------------------------|--------------------------------------|
-| Spring Boot               | 3.5.0                            | **4.0.0**                            |
-| Spring Framework          | 6.2.7                            | **7.0.0**                            |
-| Jackson (primary)         | 2.21.x (`com.fasterxml.jackson`) | **3.0.2** (`tools.jackson`)          |
-| Jackson (Retrofit compat) | —                                | **2.20.1** (`com.fasterxml.jackson`) |
-| Tomcat                    | 10.1.x                           | **11.0.12**                          |
+| Spring Boot               | 3.5.0                            | **4.0.5**                            |
+| Spring Framework          | 6.2.7                            | **7.0.7**                            |
+| Jackson (primary)         | 2.21.x (`com.fasterxml.jackson`) | **3.1.2** (`tools.jackson`)          |
+| Jackson (Retrofit compat) | —                                | **2.21.2** (`com.fasterxml.jackson`) |
+| Tomcat                    | 10.1.x                           | **11.0.21**                          |
 | OkHttp                    | 4.12.0                           | **5.3.2**                            |
-| Testcontainers            | 1.x                              | **2.0.3**                            |
-| Gradle Wrapper            | 8.14.1                           | **9.2.1**                            |
-| SonarQube plugin          | 6.2.0                            | **7.2.2**                            |
 
 ---
 
